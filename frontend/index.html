@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Sales Dashboard (Vanilla JS SPA)</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <section id="login-view" class="auth-wrapper">
+    <div class="auth-card">
+      <h2>Đăng nhập Hệ thống</h2>
+      <p class="subtitle">Tài khoản demo: <code>admin</code> / <code>123456</code></p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Tên đăng nhập</label>
+          <input type="text" id="username" value="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Mật khẩu</label>
+          <input type="password" id="password" value="123456" required />
+        </div>
+        <p id="login-error" class="error-text hidden"></p>
+        <button type="submit" id="btn-login" class="btn btn-primary btn-block">Đăng nhập</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MÀN HÌNH DASHBOARD CHÍNH -->
+  <div id="dashboard-view" class="app-layout hidden">
+    <header class="topbar">
+      <div>
+        <h1>Sales & Inventory Dashboard</h1>
+        <span class="badge-tech">Vanilla ES6 Modules + Flask JWT</span>
+      </div>
+      <div class="user-actions">
+        <span id="welcome-user">Xin chào, admin</span>
+        <button id="btn-logout" class="btn btn-outline">Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- THÔNG BÁO TRẠNG THÁI / LỖI -->
+      <div id="toast-banner" class="toast hidden"></div>
+
+      <!-- KHU VỰC THẺ KPI -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Doanh thu hợp lệ</span>
+          <strong id="kpi-revenue" class="kpi-value">0 ₫</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Tổng số đơn hàng</span>
+          <strong id="kpi-orders" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Đơn chờ xử lý (Pending)</span>
+          <strong id="kpi-pending" class="kpi-value">0</strong>
+        </div>
+      </section>
+
+      <!-- FORM TẠO ĐƠN HÀNG MỚI -->
+      <section class="panel">
+        <h3>Tạo đơn hàng mới</h3>
+        <form id="create-order-form" class="inline-form">
+          <input type="text" id="new-customer" placeholder="Tên khách hàng..." required />
+          <input type="text" id="new-product" placeholder="Tên sản phẩm..." required />
+          <input type="number" id="new-amount" placeholder="Giá trị (VNĐ)..." min="1000" step="1000" required />
+          <select id="new-status">
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <button type="submit" class="btn btn-primary">+ Thêm đơn</button>
+        </form>
+      </section>
+
+      <!-- THANH LỌC REALTIME & BẢNG DỮ LIỆU -->
+      <section class="panel">
+        <div class="toolbar">
+          <h3>Danh sách Đơn hàng</h3>
+          <div class="filters">
+            <input type="search" id="search-input" placeholder="Tìm tên khách hoặc sản phẩm..." />
+            <select id="status-filter">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="Completed">Completed</option>
+              <option value="Pending">Pending</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="loading-indicator" class="loading hidden">Đang tải dữ liệu từ API...</div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã ĐH</th>
+                <th>Khách hàng</th>
+                <th>Sản phẩm</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bắt buộc dùng type="module" để hỗ trợ ES6 import/export trực tiếp -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
